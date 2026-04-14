@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — HOTEL NAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", system-ui, sans-serif;
+            background: #0f1419;
+            color: #f4f1ec;
+        }
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+        }
+        .top a {
+            color: #c8ebe0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .top a:hover { text-decoration: underline; }
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.25rem 1.2rem 3rem;
+        }
+        h1 {
+            margin: 0.25rem 0 0.4rem;
+            font-size: 1.6rem;
+        }
+        .muted { color: rgba(244, 241, 236, 0.7); }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+        @media (min-width: 980px) {
+            .grid { grid-template-columns: 1.2fr 0.8fr; }
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .card-h {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .card-h h2 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        .card-b { padding: 1rem; }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: rgba(244, 241, 236, 0.9);
+        }
+        .btn {
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+            border-radius: 10px;
+            padding: 0.5rem 0.7rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .btn:hover { background: rgba(255,255,255,0.10); }
+        .btn-danger { border-color: rgba(255, 100, 100, 0.35); }
+        .btn-danger:hover { background: rgba(255, 80, 80, 0.15); }
+        .input, select {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 0.55rem 0.7rem;
+            color: #fff;
+            font: inherit;
+        }
+        .input::placeholder { color: rgba(244,241,236,0.5); }
+        .login {
+            max-width: 420px;
+            margin: 3rem auto 0;
+            padding: 1.25rem;
+        }
+        .login h2 { margin: 0 0 0.5rem; }
+        .login p { margin: 0 0 1rem; }
+        .login .row { display: flex; gap: 0.6rem; }
+        .login .row .input { flex: 1; }
+        .msg {
+            margin-top: 0.75rem;
+            padding: 0.6rem 0.7rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.06);
+            color: rgba(244, 241, 236, 0.9);
+            display: none;
+        }
+        .msg.on { display: block; }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 0.65rem 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            vertical-align: top;
+            font-size: 0.92rem;
+        }
+        .table th {
+            text-align: left;
+            font-size: 0.8rem;
+            color: rgba(244, 241, 236, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .order-id { font-weight: 700; }
+        .items { color: rgba(244, 241, 236, 0.85); }
+        .items small { color: rgba(244, 241, 236, 0.65); }
+        .right { text-align: right; }
+        .status {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.06);
+        }
+        .menu-list { margin: 0; padding-left: 1.1rem; }
+        code { background: rgba(255,255,255,0.08); padding: 0.1rem 0.35rem; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="top">
+        <div>
+            <strong>HOTEL NAME</strong> <span class="muted">/ Admin</span>
+        </div>
+        <div class="toolbar">
+            <a href="main.html">Home</a>
+            <button class="btn" id="btn-logout" type="button" hidden>Logout</button>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <div id="login" class="card login" hidden>
+            <div class="card-b">
+                <h2>Admin login</h2>
+                <p class="muted">Demo protection (not real security). Default password: <code>admin123</code>.</p>
+                <div class="row">
+                    <input class="input" id="admin-pass" type="password" placeholder="Enter admin password">
+                    <button class="btn" id="btn-login" type="button">Login</button>
+                </div>
+                <div id="login-msg" class="msg"></div>
+            </div>
+        </div>
+
+        <div id="dash" hidden>
+            <h1>Dashboard</h1>
+            <p class="muted">Orders are stored in this browser’s local storage. Use this for your project demo.</p>
+
+            <div class="grid">
+                <section class="card">
+                    <div class="card-h">
+                        <h2>Orders</h2>
+                        <div class="toolbar">
+                            <span class="pill">Total: <span id="orders-count">0</span></span>
+                            <select id="filter-status" aria-label="Filter by status">
+                                <option value="">All statuses</option>
+                                <option>Placed</option>
+                                <option>Preparing</option>
+                                <option>Ready</option>
+                                <option>Delivered</option>
+                                <option>Cancelled</option>
+                            </select>
+                            <input id="search" class="input" type="text" placeholder="Search order id / item">
+                            <button class="btn" id="btn-refresh" type="button">Refresh</button>
+                            <button class="btn btn-danger" id="btn-clear" type="button">Clear all</button>
+                        </div>
+                    </div>
+                    <div class="card-b" style="overflow:auto">
+                        <table class="table" aria-label="Orders table">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Items</th>
+                                    <th class="right">Total</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-body"></tbody>
+                        </table>
+                        <div id="orders-empty" class="muted" style="padding:0.75rem 0; display:none;">No orders yet.</div>
+                    </div>
+                </section>
+
+                <aside class="card">
+                    <div class="card-h">
+                        <h2>Menu items</h2>
+                        <button class="btn" id="btn-load-menu" type="button">Load</button>
+                    </div>
+                    <div class="card-b">
+                        <p class="muted" style="margin-top:0">Loads items from your pages:</p>
+                        <ul class="menu-list muted">
+                            <li><code>non-veg.html</code></li>
+                            <li><code>veg.html</code></li>
+                            <li><code>non-vegstaters.html</code></li>
+                            <li><code>veg starters.html</code></li>
+                        </ul>
+                        <div id="menu-msg" class="msg"></div>
+                        <ul id="menu-items" class="menu-list"></ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var ADMIN_PASS_KEY = "hotelAdminPass_v1";
+            var AUTH_KEY = "hotelAdminAuthed_v1";
+            var ORDERS_KEY = "hotelOrders_v1";
+
+            function getConfiguredPass() {
+                return localStorage.getItem(ADMIN_PASS_KEY) || "admin123";
+            }
+            function setAuthed(v) {
+                localStorage.setItem(AUTH_KEY, v ? "1" : "0");
+            }
+            function isAuthed() {
+                return localStorage.getItem(AUTH_KEY) === "1";
+            }
+
+            function loadOrders() {
+                try {
+                    var raw = localStorage.getItem(ORDERS_KEY) || "[]";
+                    var list = JSON.parse(raw);
+                    return Array.isArray(list) ? list : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveOrders(list) {
+                localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+            }
+
+            function formatInr(n) {
+                return "₹" + Math.round(Number(n) || 0);
+            }
+
+            function orderTotal(order) {
+                var items = Array.isArray(order.items) ? order.items : [];
+                return items.reduce(function (sum, it) {
+                    return sum + (Number(it.price) || 0) * (Number(it.qty) || 0);
+                }, 0);
+            }
+
+            function itemSummary(order) {
+                var items = Array.isArray(order.items) ? order.items : [];
+                if (items.length === 0) return "";
+                return items
+                    .map(function (it) {
+                        return it.name + " × " + it.qty;
+                    })
+                    .join(", ");
+            }
+
+            var loginEl = document.getElementById("login");
+            var dashEl = document.getElementById("dash");
+            var btnLogout = document.getElementById("btn-logout");
+            var passEl = document.getElementById("admin-pass");
+            var btnLogin = document.getElementById("btn-login");
+            var loginMsg = document.getElementById("login-msg");
+
+            var ordersBody = document.getElementById("orders-body");
+            var ordersEmpty = document.getElementById("orders-empty");
+            var ordersCount = document.getElementById("orders-count");
+            var filterStatus = document.getElementById("filter-status");
+            var searchEl = document.getElementById("search");
+            var btnRefresh = document.getElementById("btn-refresh");
+            var btnClear = document.getElementById("btn-clear");
+
+            var btnLoadMenu = document.getElementById("btn-load-menu");
+            var menuItemsEl = document.getElementById("menu-items");
+            var menuMsg = document.getElementById("menu-msg");
+
+            function showLogin(msg) {
+                loginEl.hidden = false;
+                dashEl.hidden = true;
+                btnLogout.hidden = true;
+                if (msg) {
+                    loginMsg.textContent = msg;
+                    loginMsg.className = "msg on";
+                } else {
+                    loginMsg.textContent = "";
+                    loginMsg.className = "msg";
+                }
+            }
+
+            function showDash() {
+                loginEl.hidden = true;
+                dashEl.hidden = false;
+                btnLogout.hidden = false;
+                renderOrders();
+            }
+
+            function matchesFilter(order) {
+                var s = String(filterStatus.value || "").trim();
+                if (s && String(order.status || "") !== s) return false;
+                var q = String(searchEl.value || "").trim().toLowerCase();
+                if (!q) return true;
+                var hay = (String(order.localOrderId || "") + " " + itemSummary(order)).toLowerCase();
+                return hay.indexOf(q) >= 0;
+            }
+
+            function renderOrders() {
+                var orders = loadOrders().slice().sort(function (a, b) {
+                    return Number(b.at || 0) - Number(a.at || 0);
+                });
+                var filtered = orders.filter(matchesFilter);
+                ordersCount.textContent = String(orders.length);
+
+                ordersBody.innerHTML = "";
+                ordersEmpty.style.display = filtered.length ? "none" : "block";
+
+                filtered.forEach(function (o) {
+                    var tr = document.createElement("tr");
+                    var oid = o.localOrderId || "(no id)";
+                    var total = orderTotal(o);
+                    var status = o.status || "Placed";
+                    var paid = o.razorpay_payment_id ? "Paid" : (o.demo ? "Demo" : "Unpaid");
+                    var when = o.at ? new Date(o.at).toLocaleString() : "";
+
+                    tr.innerHTML =
+                        "<td><div class='order-id'></div><div class='muted'><small></small></div><div class='muted'><small></small></div></td>" +
+                        "<td class='items'></td>" +
+                        "<td class='right'></td>" +
+                        "<td><span class='status'></span></td>" +
+                        "<td></td>";
+
+                    tr.querySelector(".order-id").textContent = oid;
+                    tr.querySelectorAll("small")[0].textContent = when;
+                    tr.querySelectorAll("small")[1].textContent = paid;
+                    tr.children[1].textContent = itemSummary(o);
+                    tr.children[2].textContent = formatInr(total);
+                    tr.querySelector(".status").textContent = status;
+
+                    var td = tr.children[4];
+                    var sel = document.createElement("select");
+                    ["Placed", "Preparing", "Ready", "Delivered", "Cancelled"].forEach(function (x) {
+                        var opt = document.createElement("option");
+                        opt.value = x;
+                        opt.textContent = x;
+                        if (x === status) opt.selected = true;
+                        sel.appendChild(opt);
+                    });
+                    sel.style.marginRight = "0.5rem";
+                    var btn = document.createElement("button");
+                    btn.className = "btn";
+                    btn.type = "button";
+                    btn.textContent = "Save";
+                    btn.addEventListener("click", function () {
+                        var list = loadOrders();
+                        var idx = list.findIndex(function (x) { return x.localOrderId === o.localOrderId; });
+                        if (idx >= 0) {
+                            list[idx].status = sel.value;
+                            saveOrders(list);
+                            renderOrders();
+                        }
+                    });
+                    td.appendChild(sel);
+                    td.appendChild(btn);
+
+                    ordersBody.appendChild(tr);
+                });
+            }
+
+            btnLogin.addEventListener("click", function () {
+                var pass = (passEl.value || "").trim();
+                if (!pass) return showLogin("Enter password.");
+                if (pass !== getConfiguredPass()) return showLogin("Wrong password.");
+                setAuthed(true);
+                showDash();
+            });
+            passEl.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") btnLogin.click();
+            });
+            btnLogout.addEventListener("click", function () {
+                setAuthed(false);
+                showLogin();
+            });
+
+            btnRefresh.addEventListener("click", renderOrders);
+            filterStatus.addEventListener("change", renderOrders);
+            searchEl.addEventListener("input", renderOrders);
+            btnClear.addEventListener("click", function () {
+                if (!confirm("Clear all orders from this browser?")) return;
+                saveOrders([]);
+                renderOrders();
+            });
+
+            btnLoadMenu.addEventListener("click", async function () {
+                menuMsg.textContent = "";
+                menuMsg.className = "msg";
+                menuItemsEl.innerHTML = "";
+                var pages = ["non-veg.html", "veg.html", "non-vegstaters.html", "veg starters.html"];
+                try {
+                    var all = [];
+                    for (var i = 0; i < pages.length; i++) {
+                        var res = await fetch(pages[i], { cache: "no-store" });
+                        if (!res.ok) throw new Error("Could not load " + pages[i] + " (open admin via http://localhost:3000)");
+                        var html = await res.text();
+                        var doc = new DOMParser().parseFromString(html, "text/html");
+                        doc.querySelectorAll(".dish-card").forEach(function (card) {
+                            var name = (card.querySelector(".dish-name") || {}).textContent || "";
+                            var price = (card.querySelector(".dish-price") || {}).textContent || "";
+                            name = name.trim();
+                            price = price.trim();
+                            if (name) all.push({ name: name, price: price, page: pages[i] });
+                        });
+                    }
+                    if (!all.length) {
+                        menuMsg.textContent = "No items found.";
+                        menuMsg.className = "msg on";
+                        return;
+                    }
+                    all.forEach(function (it) {
+                        var li = document.createElement("li");
+                        li.textContent = it.name + " — " + (it.price || "") + " (" + it.page + ")";
+                        menuItemsEl.appendChild(li);
+                    });
+                } catch (e) {
+                    menuMsg.textContent = e.message || "Could not load menu items.";
+                    menuMsg.className = "msg on";
+                }
+            });
+
+            if (isAuthed()) showDash();
+            else showLogin();
+        })();
+    </script>
+</body>
+</html>
+

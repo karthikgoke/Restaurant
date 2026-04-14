@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order placed — HOTEL NAME</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            font-family: "Outfit", system-ui, sans-serif;
+            background: linear-gradient(160deg, #e8f4fc, #c5dfe8);
+            color: #1a2a33;
+        }
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+        h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+        p { margin: 0 0 1rem; color: #4a6670; line-height: 1.5; }
+        .badge {
+            display: inline-block;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        a {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #0d5c4d;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+        code { font-size: 0.85em; background: #f0f4f7; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge" aria-hidden="true">✓</div>
+        <h1 id="title">Thank you!</h1>
+        <p id="desc">Your order was recorded.</p>
+        <p id="extra" hidden></p>
+        <a href="main.html">← Back to home</a>
+    </div>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var demo = params.get("demo") === "1";
+            var paid = params.get("paid") === "1";
+            var paymentId = params.get("payment_id");
+            var title = document.getElementById("title");
+            var desc = document.getElementById("desc");
+            var extra = document.getElementById("extra");
+            if (paid && paymentId) {
+                title.textContent = "Payment received";
+                desc.textContent = "Razorpay recorded your payment. We’ll prepare your order.";
+                extra.hidden = false;
+                extra.innerHTML = "Payment id: <code>" + paymentId.replace(/</g, "") + "</code>";
+            } else if (demo) {
+                title.textContent = "Demo order complete";
+                desc.textContent = "No real payment was taken. This was a practice checkout.";
+            }
+        })();
+    </script>
+</body>
+</html>

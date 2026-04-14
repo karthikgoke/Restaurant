@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Veg Starters — HOTEL NAME</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: lightblue;
+            color: #1a1a1a;
+            min-height: 100vh;
+        }
+        #hn {
+            color: aqua;
+            text-align: center;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
+            margin: 1rem 0 0.25rem;
+        }
+        .back {
+            display: inline-block;
+            margin: 0.5rem 1rem 0;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        .page-intro {
+            text-align: center;
+            max-width: 36rem;
+            margin: 0 auto 1.5rem;
+            padding: 0 1rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .page-intro strong {
+            color: #3d5c1a;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+            padding: 0 1.25rem 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .dish-card {
+            background-color: #dfff9f;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(107, 142, 35, 0.45);
+        }
+        .dish-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+        .dish-body {
+            padding: 0.85rem 1rem 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .popularity {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4a6b18;
+            font-family: system-ui, sans-serif;
+        }
+        .dish-name {
+            margin: 0;
+            font-size: 1.15rem;
+            color: #2c1810;
+        }
+        .dish-price {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #1a5f4a;
+            margin-top: auto;
+        }
+        .menu-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
+            padding: 0.5rem 1rem 0;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .menu-bar .back { margin: 0; }
+        .cart-pill {
+            font-family: system-ui, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: #1a5f4a;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            text-decoration: none;
+        }
+        .cart-pill:hover { opacity: 0.92; }
+        .btn-add-cart {
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: system-ui, sans-serif;
+            font-size: 0.85rem;
+            background: #1a5f4a;
+            color: #fff;
+            width: 100%;
+        }
+        .btn-add-cart:hover:not(:disabled) { opacity: 0.92; }
+        .btn-add-cart:disabled { opacity: 0.75; cursor: wait; }
+    </style>
+</head>
+<body>
+    <div class="menu-bar">
+        <a class="back" href="main.html">← Back to menu</a>
+        <a class="cart-pill" href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+    </div>
+    <h1 id="hn">HOTEL NAME</h1>
+    <p class="page-intro">
+        <strong>Non-veg starters</strong> — small plates and appetisers, ordered by customer favourites.
+    </p>
+
+    <div class="menu-grid">
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1527477391520-5e270359e5ca?w=600&auto=format&fit=crop&q=80" alt="Crispy chicken wings">
+            <div class="dish-body">
+                <span class="popularity">#1 with customers</span>
+                <h2 class="dish-name">Chicken Wings (6 pcs)</h2>
+                <p class="dish-price">₹190</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-wings" data-name="Chicken Wings (6 pcs)" data-price="190">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&auto=format&fit=crop&q=80" alt="Fried chicken lollipops">
+            <div class="dish-body">
+                <span class="popularity">#2 with customers</span>
+                <h2 class="dish-name">Chicken Lollipop (4 pcs)</h2>
+                <p class="dish-price">₹200</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-lollipop" data-name="Chicken Lollipop (4 pcs)" data-price="200">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=600&auto=format&fit=crop&q=80" alt="Fish fingers with dip">
+            <div class="dish-body">
+                <span class="popularity">#3 with customers</span>
+                <h2 class="dish-name">Fish Fingers</h2>
+                <p class="dish-price">₹210</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-fish-fingers" data-name="Fish Fingers" data-price="210">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1598103442097-8b743d2e4d2c?w=600&auto=format&fit=crop&q=80" alt="Chicken tikka skewers">
+            <div class="dish-body">
+                <span class="popularity">#4 with customers</span>
+                <h2 class="dish-name">Chicken Tikka</h2>
+                <p class="dish-price">₹220</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-chicken-tikka" data-name="Chicken Tikka" data-price="220">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&auto=format&fit=crop&q=80" alt="Spicy dry mutton fry">
+            <div class="dish-body">
+                <span class="popularity">#5 with customers</span>
+                <h2 class="dish-name">Mutton Pepper Dry</h2>
+                <p class="dish-price">₹280</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-mutton-pepper" data-name="Mutton Pepper Dry" data-price="280">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&auto=format&fit=crop&q=80" alt="Chilli prawns">
+            <div class="dish-body">
+                <span class="popularity">#6 with customers</span>
+                <h2 class="dish-name">Chilli Prawns</h2>
+                <p class="dish-price">₹320</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-chilli-prawn" data-name="Chilli Prawns" data-price="320">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&auto=format&fit=crop&q=80" alt="Boiled eggs with spice">
+            <div class="dish-body">
+                <span class="popularity">#7 with customers</span>
+                <h2 class="dish-name">Egg Podimas</h2>
+                <p class="dish-price">₹90</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-egg-podi" data-name="Egg Podimas" data-price="90">Add to cart</button>
+            </div>
+        </article>
+
+        <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&auto=format&fit=crop&q=80" alt="Hot soup in a bowl">
+            <div class="dish-body">
+                <span class="popularity">#8 with customers</span>
+                <h2 class="dish-name">Chicken Clear Soup</h2>
+                <p class="dish-price">₹110</p>
+                <button type="button" class="btn-add-cart" data-id="nvs-chicken-soup" data-name="Chicken Clear Soup" data-price="110">Add to cart</button>
+            </div>
+        </article>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTEL NAME — Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0f1419;
+            --bg-card: rgba(255, 255, 255, 0.06);
+            --text: #f4f1ec;
+            --text-muted: rgba(244, 241, 236, 0.65);
+            --accent-glow: rgba(255, 183, 77, 0.15);
+            --card-nonveg: #e8c4a8;
+            --card-veg: #7fd8c2;
+            --card-nvs: #c8e85c;
+            --card-vs: #7aaeb8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", system-ui, sans-serif;
+            font-weight: 400;
+            color: var(--text);
+            background: var(--bg-deep);
+            background-image:
+                radial-gradient(ellipse 120% 80% at 50% -20%, var(--accent-glow), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 50%, rgba(127, 216, 194, 0.08), transparent 50%),
+                radial-gradient(ellipse 50% 35% at 0% 80%, rgba(232, 196, 168, 0.1), transparent 45%);
+            line-height: 1.5;
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2rem) 3rem;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: clamp(2rem, 8vw, 4rem) 0 clamp(2.5rem, 6vw, 3.5rem);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: clamp(2rem, 5vw, 3rem);
+        }
+
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 0 0 0.75rem;
+        }
+
+        .hero h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(2.75rem, 8vw, 4.25rem);
+            line-height: 1.05;
+            margin: 0 0 0.75rem;
+            background: linear-gradient(135deg, #fff8f0 0%, #c8ebe0 45%, #fff8f0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-sub {
+            margin: 0 auto;
+            max-width: 28rem;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Section */
+        .section-head {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .section-head h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(1.5rem, 4vw, 1.85rem);
+            font-weight: 600;
+            margin: 0 0 0.35rem;
+            color: var(--text);
+        }
+
+        .section-head p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Menu grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .menu-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            padding: 1.35rem 1.35rem 1.25rem;
+            border-radius: 14px;
+            text-decoration: none;
+            color: inherit;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition:
+                transform 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            opacity: 0.95;
+            transition: height 0.22s ease;
+        }
+
+        .menu-card:hover,
+        .menu-card:focus-visible {
+            transform: translateY(-4px);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.18);
+            outline: none;
+        }
+
+        .menu-card:focus-visible {
+            outline: 2px solid #c8ebe0;
+            outline-offset: 3px;
+        }
+
+        .menu-card--nonveg::before { background: linear-gradient(90deg, var(--card-nonveg), #d4a574); }
+        .menu-card--veg::before { background: linear-gradient(90deg, var(--card-veg), #4db89a); }
+        .menu-card--nvs::before { background: linear-gradient(90deg, var(--card-nvs), #9bc432); }
+        .menu-card--vs::before { background: linear-gradient(90deg, var(--card-vs), #5a8f9a); }
+
+        .menu-card:hover::before,
+        .menu-card:focus-visible::before {
+            height: 5px;
+        }
+
+        .menu-card-icon {
+            font-size: 1.75rem;
+            line-height: 1;
+            margin-bottom: 0.65rem;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+        }
+
+        .menu-card-title {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 700;
+            font-size: 1.45rem;
+            margin: 0 0 0.35rem;
+            color: #fff;
+        }
+
+        .menu-card-desc {
+            margin: 0 0 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            flex: 1;
+        }
+
+        .menu-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .menu-card-cta span {
+            transition: transform 0.2s ease;
+        }
+
+        .menu-card:hover .menu-card-cta span,
+        .menu-card:focus-visible .menu-card-cta span {
+            transform: translateX(4px);
+        }
+
+        .site-footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .top-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin: 0 auto 1rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .top-cart:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .admin-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            margin: 0 auto 1.2rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+        }
+        .admin-link:hover {
+            background: rgba(255, 255, 255, 0.10);
+            transform: translateY(-1px);
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="hero">
+            <a class="top-cart" href="cart.html">Cart · <span data-cart-count>0</span> items</a>
+            <a class="admin-link" href="admin.html">Admin · Orders & status</a>
+            <p class="hero-eyebrow">Welcome</p>
+            <h1 id="hn">HOTEL NAME</h1>
+            <p class="hero-sub">Pick a menu below — mains, starters, veg and non-veg, all in one place.</p>
+        </header>
+
+        <main>
+            <div class="section-head">
+                <h2>Our menus</h2>
+                <p>Tap a card to open the full list with photos and prices.</p>
+            </div>
+
+            <nav class="menu-grid" aria-label="Restaurant menu categories">
+                <a class="menu-card menu-card--nonveg" href="non-veg.html">
+                    <span class="menu-card-icon" aria-hidden="true">🍗</span>
+                    <span class="menu-card-title">Non-Veg</span>
+                    <p class="menu-card-desc">Curries, biryanis, grills, and seafood — customer favourites first.</p>
+                    <span class="menu-card-cta">View menu <span aria-hidden="true">→</span></span>
+                </a>
+
+                <a class="menu-card menu-card--veg" href="veg.html">
+                    <span class="menu-card-icon" aria-hidden="true">🥬</span>
+                    <span class="menu-card-title">Veg</span>
+                    <p class="menu-card-desc">Paneer, dal, biryanis, and classic vegetarian mains.</p>
+                    <span class="menu-card-cta">View menu <span aria-hidden="true">→</span></span>
+                </a>
+
+                <a class="menu-card menu-card--nvs" href="non-vegstaters.html">
+                    <span class="menu-card-icon" aria-hidden="true">🍤</span>
+                    <span class="menu-card-title">Non-Veg Starters</span>
+                    <p class="menu-card-desc">Wings, tikka, soups, and small plates to begin your meal.</p>
+                    <span class="menu-card-cta">View menu <span aria-hidden="true">→</span></span>
+                </a>
+
+                <a class="menu-card menu-card--vs" href="veg starters.html">
+                    <span class="menu-card-icon" aria-hidden="true">🥗</span>
+                    <span class="menu-card-title">Veg Starters</span>
+                    <p class="menu-card-desc">Tikka, rolls, soups, and crispy veg appetisers.</p>
+                    <span class="menu-card-cta">View menu <span aria-hidden="true">→</span></span>
+                </a>
+            </nav>
+        </main>
+
+        <footer class="site-footer">
+            <p>HOTEL NAME — We’re glad you’re here.</p>
+        </footer>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

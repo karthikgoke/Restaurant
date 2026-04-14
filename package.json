@@ -1,0 +1,14 @@
+{
+  "name": "karthikchintu-hotel-menu",
+  "private": true,
+  "description": "Static menu + cart; local server creates Razorpay orders.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.0",
+    "razorpay": "^2.9.6"
+  }
+}
